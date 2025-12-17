@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* New Theme: Dark Blue/Grey Background with Gold Accents */
+
+    /* Background: Dark Slate Blue (matching the image dark areas) */
+    --background: 215 25% 12%;
+    /* Foreground: Cream/Off-white for readability */
+    --foreground: 40 20% 94%;
+
+    /* Card: Semi-transparent dark blue */
+    --card: 215 25% 15%;
+    --card-foreground: 40 20% 94%;
+
+    --popover: 215 25% 15%;
+    --popover-foreground: 40 20% 94%;
+
+    /* Primary: Gold/Bronze (matching the waves) */
+    --primary: 35 40% 50%;
+    --primary-foreground: 215 25% 10%;
+
+    /* Secondary: Muted Blue */
+    --secondary: 215 20% 25%;
+    --secondary-foreground: 40 20% 94%;
+
+    /* Muted: Darker Blue */
+    --muted: 215 20% 20%;
+    --muted-foreground: 215 15% 65%;
+
+    /* Accent: Brighter Gold */
+    --accent: 35 60% 60%;
+    --accent-foreground: 215 25% 10%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 40 20% 94%;
+
+    /* Border: Low opacity Gold/White mix */
+    --border: 215 20% 25%;
+    --input: 215 20% 25%;
+    --ring: 35 40% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(35 40% 50%) 0%, hsl(45 50% 60%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(35 60% 60%) 0%, hsl(25 70% 65%) 100%);
+
+    /* Surface gradients - very transparent to show background */
+    --gradient-surface: linear-gradient(135deg, hsla(215, 25%, 12%, 0.7) 0%, hsla(215, 25%, 10%, 0.8) 100%);
+    --gradient-card: linear-gradient(145deg, hsla(215, 25%, 16%, 0.6) 0%, hsla(215, 25%, 12%, 0.6) 100%);
+
+    --shadow-soft: 0 4px 20px -2px hsla(35, 40%, 50%, 0.15);
+    --shadow-glow: 0 0 40px hsla(35, 40%, 50%, 0.2);
+    --shadow-card: 0 8px 32px -8px hsla(0, 0%, 0%, 0.3);
+    --shadow-hover: 0 12px 40px -8px hsla(35, 40%, 50%, 0.25);
+
+    --glass-bg: hsla(215, 25%, 15%, 0.4);
+    --glass-border: hsla(40, 20%, 94%, 0.1);
+
+    --sidebar-background: 215 25% 12%;
+    --sidebar-foreground: 40 20% 94%;
+    --sidebar-primary: 35 40% 50%;
+    --sidebar-primary-foreground: 215 25% 10%;
+    --sidebar-accent: 215 20% 25%;
+    --sidebar-accent-foreground: 40 20% 94%;
+    --sidebar-border: 215 20% 25%;
+    --sidebar-ring: 35 40% 50%;
+  }
+}
+
+@layer components {
+
+  /* Aesthetic Glass Buttons */
+  .btn-glass {
+    @apply relative overflow-hidden transition-all duration-300;
+    background: hsla(215, 25%, 20%, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid hsla(40, 20%, 94%, 0.1);
+    box-shadow: 0 4px 15px hsla(0, 0%, 0%, 0.1);
+  }
+
+  .btn-glass:hover {
+    background: hsla(215, 25%, 25%, 0.5);
+    border-color: hsla(35, 40%, 50%, 0.3);
+    box-shadow: 0 0 20px hsla(35, 40%, 50%, 0.2);
+    transform: translateY(-1px);
+  }
+
+  /* Override default button styles to be glass-like where appropriate */
+  button:not(.no-glass) {
+    @apply backdrop-blur-md;
+  }
+
+  /* Make primary buttons glowy and semi-transparent */
+  .bg-primary {
+    background-color: hsla(35, 40%, 50%, 0.8) !important;
+    backdrop-filter: blur(4px);
+  }
+
+  .bg-primary:hover {
+    background-color: hsla(35, 40%, 50%, 0.95) !important;
+    box-shadow: 0 0 15px hsla(35, 40%, 50%, 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-image: url('/background.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .gradient-surface {
+    background: var(--gradient-surface);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes coin-flip {
+  0% {
+    transform: rotateY(0deg);
+  }
+
+  100% {
+    transform: rotateY(1800deg);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+.animate-coin-flip {
+  animation: coin-flip 2s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}

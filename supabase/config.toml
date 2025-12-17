@@ -1,0 +1,22 @@
+project_id = "qxtnhqtrzbwmpxqhyojb"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+
+[functions.analyze-speech]
+verify_jwt = false
+
+[functions.debate-response]
+verify_jwt = false
